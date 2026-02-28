@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kimbaswa — Portail Officiel</title>
+  <meta name="description" content="Portail officiel du Kimbaswa : codex fondamental, lexiques, expressions culturelles et système numérique." />
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --panel: #111826;
+      --panel2: #0f1623;
+      --text: #e8eef7;
+      --muted: #a8b3c7;
+      --border: rgba(255,255,255,.10);
+      --accent: #e6c36a;
+      --accent2:#8bd3ff;
+      --danger:#ff6b6b;
+      --ok:#7dffb2;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius2: 12px;
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(230,195,106,.12), transparent 60%),
+        radial-gradient(1200px 800px at 90% 10%, rgba(139,211,255,.10), transparent 55%),
+        linear-gradient(180deg, #06080c, var(--bg));
+      color: var(--text);
+    }
+    a{ color: inherit; text-decoration:none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 18px; }
+
+    /* Topbar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(6,8,12,.55);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 240px;
+    }
+    .seal{
+      width: 38px; height: 38px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      border: 1px solid rgba(230,195,106,.35);
+      background: radial-gradient(circle at 30% 30%, rgba(230,195,106,.22), rgba(17,24,38,.3));
+      box-shadow: var(--shadow);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: .5px;
+    }
+    .brand h1{
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .brand small{
+      color: var(--muted);
+      display:block;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    nav{
+      display:flex; flex-wrap: wrap;
+      align-items:center; justify-content:flex-end;
+      gap: 8px;
+    }
+    .pill{
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: rgba(17,24,38,.35);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      transition: transform .08s ease, border-color .18s ease, background .18s ease;
+      user-select:none;
+      cursor:pointer;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      border-color: rgba(230,195,106,.35);
+      background: rgba(17,24,38,.6);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(230,195,106,.10), rgba(17,24,38,.40));
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 880px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+    }
+    .hero h2{ margin: 0 0 8px 0; font-size: 22px; }
+    .hero p{ margin: 0; color: var(--muted); line-height: 1.55; }
+
+    .motto{
+      border: 1px solid rgba(230,195,106,.25);
+      background: rgba(17,24,38,.35);
+      border-radius: var(--radius2);
+      padding: 14px;
+    }
+    .motto .tag{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(139,211,255,.25);
+      background: rgba(139,211,255,.08);
+      color: var(--text);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .motto .tag b{ color: var(--accent2); }
+    .quote{
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    /* Cards */
+    .grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .card{
+      border: 1px solid var(--border);
+      background: rgba(17,24,38,.35);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card h3{
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+    }
+    .badge{
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color: var(--muted);
+    }
+    .muted{ color: var(--muted); }
+    .card p{ margin: 0; color: var(--muted); line-height: 1.55; }
+
+    .span-7{ grid-column: span 7; }
+    .span-5{ grid-column: span 5; }
+    .span-6{ grid-column: span 6; }
+    .span-12{ grid-column: span 12; }
+    @media (max-width: 980px){
+      .span-7,.span-5,.span-6{ grid-column: span 12; }
+    }
+
+    /* Search */
+    .searchbar{
+      display:flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .input{
+      flex: 1;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 12px;
+      background: rgba(15,22,35,.55);
+    }
+    .input input{
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .input kbd{
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--muted);
+    }
+    .btn{
+      border: 1px solid rgba(230,195,106,.35);
+      background: rgba(230,195,106,.12);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-size: 13px;
+      transition: transform .08s ease, background .18s ease;
+      user-select:none;
+      white-space: nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(230,195,106,.18); }
+
+    .filters{
+      margin-top: 10px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      cursor:pointer;
+      user-select:none;
+      font-size: 12px;
+    }
+    .chip[data-on="true"]{
+      border-color: rgba(139,211,255,.35);
+      background: rgba(139,211,255,.12);
+      color: var(--text);
+    }
+
+    /* Result list */
+    .results{
+      margin-top: 12px;
+      display:grid;
+      gap: 10px;
+    }
+    .row{
+      border: 1px solid var(--border);
+      background: rgba(15,22,35,.45);
+      border-radius: 14px;
+      padding: 12px;
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items:flex-start;
+    }
+    .row .left{ min-width: 0; }
+    .row .right{
+      display:flex;
+      flex-direction: column;
+      align-items:flex-end;
+      gap: 6px;
+      min-width: 160px;
+    }
+    .kv{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .k{
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: .2px;
+    }
+    .v{ color: var(--text); }
+    .note{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+    .source{
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .pill2{
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(230,195,106,.28);
+      color: var(--text);
+      background: rgba(230,195,106,.10);
+      font-family: var(--mono);
+    }
+
+    /* Sections */
+    section{
+      scroll-margin-top: 84px;
+    }
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 26px 0 10px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+    .section-title .sub{ color: var(--muted); font-size: 13px; }
+
+    /* Tables */
+    .table{
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15,22,35,.45);
+    }
+    .table th, .table td{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      text-align:left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .table th{
+      color: var(--muted);
+      font-weight: 700;
+      background: rgba(0,0,0,.18);
+    }
+    .table tr:last-child td{ border-bottom: 0; }
+    .mono{ font-family: var(--mono); }
+    .callout{
+      border: 1px dashed rgba(230,195,106,.35);
+      background: rgba(230,195,106,.08);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--text);
+    }
+    footer{
+      margin: 24px 0 10px;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items:center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="seal">KB</div>
+        <div>
+          <h1>Kimbaswa — Portail Officiel</h1>
+          <small>Codex • Lexiques • Expressions • Numération</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation principale">
+        <a class="pill" href="#accueil">Accueil</a>
+        <a class="pill" href="#codex">Codex</a>
+        <a class="pill" href="#recherche">Recherche</a>
+        <a class="pill" href="#lexiques">Lexiques</a>
+        <a class="pill" href="#expressions">Expressions</a>
+        <a class="pill" href="#nombres">Nombres</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="accueil">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <h2>Asé ne Kómbé — Lumière et Unité</h2>
+          <p>
+            Le Kimbaswa est une langue construite pour la <b>régularité</b>, la <b>clarté</b> et la <b>stabilité</b>.
+            Architecture catégorielle par terminaisons (verbes en <span class="mono">-a</span>, interrogatifs en <span class="mono">-i</span>, connecteurs en <span class="mono">-e</span>),
+            ordre SVO, verbes invariables, particules temporelles fixes. (Codex) 
+          </p>
+          <p class="muted" style="margin-top:10px">
+            Sources : Codex Fondamental  [oai_citation:5‡Le_Kimbaswa_Codex_Fondamental.pdf](sediment://file_00000000ec2871f4a514eab70fac780e) • Corps humain  [oai_citation:6‡Kimbaswa_Corps_Humain_Officiel.pdf](sediment://file_0000000061c071f48e631801d356187e) • 120 mots  [oai_citation:7‡Kimbaswa_120_Mots_Aleatoires_Officiels.pdf](sediment://file_00000000f00c71f486f974bb7cb0afd3) • 100 expressions  [oai_citation:8‡Kimbaswa_100_Expressions_Culturelles.pdf](sediment://file_000000002d7c71f4aa8cf70dfabaa9e4) • Système numérique  [oai_citation:9‡Kimbaswa_Systeme_Numerique_Officiel.pdf](sediment://file_00000000c2cc71f4bf006cd83cf034d1)
+          </p>
+        </div>
+
+        <aside class="motto">
+          <div class="tag"><b>Devise</b> <span class="muted">— Formule officielle</span></div>
+          <p class="quote">Asé ne Kombé — Lumière et unité</p>
+          <div style="height:10px"></div>
+          <div class="tag"><b>Extrait</b> <span class="muted">— Discours fondateur</span></div>
+          <p class="quote">Bama ta kenda Malkaya Zari tu.
+Ase ne Kombé ta leva Luma Baswa.</p>
+          <p class="note">Traduction : « Nous construirons le plus bel Empire. La lumière et l’unité vivront parmi le peuple. » (Codex)  [oai_citation:10‡Le_Kimbaswa_Codex_Fondamental.pdf](sediment://file_00000000ec2871f4a514eab70fac780e)</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="grid" role="region" aria-label="Aperçu rapide">
+      <div class="card span-7">
+        <h3>Recherche rapide <span class="badge">FR ⇄ KB</span></h3>
+        <p>Recherche dans les lexiques + expressions + numération. Tape un mot (ex. “tête”, “Lova”, “Mina”, “Lira”).</p>
+
+        <div class="searchbar">
+          <div class="input" role="search">
+            <span class="mono" aria-hidden="true">⌕</span>
+            <input id="q" type="search" placeholder="Rechercher…" autocomplete="off" />
+            <kbd>Entrée</kbd>
+          </div>
+          <button class="btn" id="btnSearch">Rechercher</button>
+        </div>
+
+        <div class="filters" aria-label="Filtres">
+          <div class="chip" data-key="dict" data-on="true">Dictionnaire</div>
+          <div class="chip" data-key="body" data-on="true">Corps humain</div>
+          <div class="chip" data-key="expr" data-on="true">Expressions</div>
+          <div class="chip" data-key="num"  data-on="true">Nombres</div>
+        </div>
+
+        <div class="results" id="results" aria-live="polite"></div>
+      </div>
+
+      <div class="card span-5">
+        <h3>Structure de base <span class="badge">Grammaire</span></h3>
+        <p class="muted">Temps (particules avant le verbe) :</p>
+        <table class="table" aria-label="Temps en Kimbaswa">
+          <thead>
+            <tr><th>Temps</th><th>Forme</th><th>Exemple</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Présent</td><td class="mono">—</td><td class="mono">Mi lova</td></tr>
+            <tr><td>Passé</td><td class="mono">na</td><td class="mono">Mi na lova</td></tr>
+            <tr><td>Futur</td><td class="mono">ta</td><td class="mono">Mi ta lova</td></tr>
+            <tr><td>Conditionnel</td><td class="mono">ma</td><td class="mono">Mi ma lova</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Les verbes finissent en <span class="mono">-a</span> et ne changent jamais. (Codex)  [oai_citation:11‡Le_Kimbaswa_Codex_Fondamental.pdf](sediment://file_00000000ec2871f4a514eab70fac780e)</p>
+      </div>
+    </div>
+
+    <!-- CODEX -->
+    <section id="codex">
+      <div class="section-title">
+        <h2>Codex Fondamental</h2>
+        <div class="sub">Règles officielles (résumé)</div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Architecture catégorielle <span class="badge">Terminaisons</span></h3>
+          <p>
+            Reconnaissance immédiate de la fonction grammaticale :
+          </p>
+          <table class="table">
+            <thead>
+              <tr><th>Catégorie</th><th>Règle</th><th>Exemple</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Verbes</td><td>finissent en <span class="mono">-a</span></td><td class="mono">Lova, Sava, Ngera</td></tr>
+              <tr><td>Interrogatifs</td><td>finissent en <span class="mono">-i</span></td><td class="mono">Nari, Weri, Leni</td></tr>
+              <tr><td>Connecteurs</td><td>finissent en <span class="mono">-e</span></td><td class="mono">Ne, Kare, Fare, Deme</td></tr>
+            </tbody>
+          </table>
+          <p class="note">(Codex)  [oai_citation:12‡Le_Kimbaswa_Codex_Fondamental.pdf](sediment://file_00000000ec2871f4a514eab70fac780e)</p>
+        </div>
+
+        <div class="card span-6">
+          <h3>Négation & Questions <span class="badge">Syntaxe</span></h3>
+          <div class="callout">
+            <div class="mono">Négation : Sujet + awa + (temps) + verbe</div>
+            <div class="mono" style="margin-top:6px">Mi awa lova • Mi awa na lova • Mi awa ta lova</div>
+          </div>
+          <div style="height:10px"></div>
+          <div class="callout">
+            <div class="mono">Question fermée : ajouter <b>mo</b> en fin</div>
+            <div class="mono" style="margin-top:6px">Si lova mi mo ? → Iyo / Awa</div>
+          </div>
+          <p class="note">(Codex)  [oai_citation:13‡Le_Kimbaswa_Codex_Fondamental.pdf](sediment://file_00000000ec2871f4a514eab70fac780e)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECHERCHE -->
+    <section id="recherche">
+      <div class="section-title">
+        <h2>Moteur de recherche</h2>
+        <div class="sub">Une seule barre pour tout</div>
+      </div>
+      <div class="card">
+        <p class="muted">
+          Astuces : essaye <span class="mono">“tête”</span>, <span class="mono">“Koma”</span>, <span class="mono">“Mina”</span>, <span class="mono">“Lira”</span>, <span class="mono">“Asé ne Kombé”</span>.
+        </p>
+        <div class="searchbar">
+          <div class="input" role="search">
+            <span class="mono" aria-hidden="true">⌕</span>
+            <input id="q2" type="search" placeholder="Rechercher dans tout le corpus…" autocomplete="off" />
+            <kbd>Entrée</kbd>
+          </div>
+          <button class="btn" id="btnSearch2">Rechercher</button>
+          <button class="btn" id="btnClear" title="Effacer">Effacer</button>
+        </div>
+        <div class="filters" aria-label="Filtres (copie)">
+          <div class="chip" data-key="dict" data-on="true">Dictionnaire</div>
+          <div class="chip" data-key="body" data-on="true">Corps humain</div>
+          <div class="chip" data-key="expr" data-on="true">Expressions</div>
+          <div class="chip" data-key="num"  data-on="true">Nombres</div>
+        </div>
+        <div class="results" id="results2" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- LEXIQUES -->
+    <section id="lexiques">
+      <div class="section-title">
+        <h2>Lexiques</h2>
+        <div class="sub">Extraits officiels</div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Corps humain <span class="badge">Lexique</span></h3>
+          <p class="muted">Exemples (tête & tronc) :</p>
+          <table class="table">
+            <thead>
+              <tr><th>Français</th><th>Kimbaswa</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tête</td><td class="mono">Koma</td></tr>
+              <tr><td>Visage</td><td class="mono">Zeni</td></tr>
+              <tr><td>Œil</td><td class="mono">Lira</td></tr>
+              <tr><td>Oreille</td><td class="mono">Sore</td></tr>
+              <tr><td>Bouche</td><td class="mono">Tomo</td></tr>
+              <tr><td>Corps</td><td class="mono">Kaba</td></tr>
+              <tr><td>Bras</td><td class="mono">Tera</td></tr>
+              <tr><td>Cœur</td><td class="mono">Fuma</td></tr>
+            </tbody>
+          </table>
+          <p class="note">(Corps humain)  [oai_citation:14‡Kimbaswa_Corps_Humain_Officiel.pdf](sediment://file_0000000061c071f48e631801d356187e)</p>
+        </div>
+
+        <div class="card span-6">
+          <h3>120 mots (sélection) <span class="badge">Lexique</span></h3>
+          <p class="muted">Exemples (nature / concepts) :</p>
+          <table class="table">
+            <thead>
+              <tr><th>Kimbaswa</th><th>Traduction</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">Zuno</td><td>soleil ardent</td></tr>
+              <tr><td class="mono">Luma</td><td>forêt dense</td></tr>
+              <tr><td class="mono">Nira</td><td>pluie fine</td></tr>
+              <tr><td class="mono">Ase</td><td>lumière</td></tr>
+              <tr><td class="mono">Doke</td><td>avenir</td></tr>
+              <tr><td class="mono">Roke</td><td>passé</td></tr>
+              <tr><td class="mono">Soreya</td><td>paix intérieure</td></tr>
+              <tr><td class="mono">Zareya</td><td>vérité sacrée</td></tr>
+            </tbody>
+          </table>
+          <p class="note">(120 mots)  [oai_citation:15‡Kimbaswa_120_Mots_Aleatoires_Officiels.pdf](sediment://file_00000000f00c71f486f974bb7cb0afd3)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPRESSIONS -->
+    <section id="expressions">
+      <div class="section-title">
+        <h2>Expressions culturelles</h2>
+        <div class="sub">Formules officielles</div>
+      </div>
+
+      <div class="card">
+        <table class="table">
+          <thead>
+            <tr><th>Expression (Kimbaswa)</th><th>Sens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">Asé ne Kombé</td><td>Lumière et unité</td></tr>
+            <tr><td class="mono">Ngoma si</td><td>Force à toi</td></tr>
+            <tr><td class="mono">Mi lova si</td><td>Je t’aime</td></tr>
+            <tr><td class="mono">Deme ne fare</td><td>Toute conséquence a une cause</td></tr>
+            <tr><td class="mono">Si leva weri ?</td><td>Où es-tu ?</td></tr>
+            <tr><td class="mono">Mi leva luma veka</td><td>Je suis en ville</td></tr>
+          </tbody>
+        </table>
+        <p class="note">(Expressions)  [oai_citation:16‡Kimbaswa_100_Expressions_Culturelles.pdf](sediment://file_000000002d7c71f4aa8cf70dfabaa9e4)</p>
+      </div>
+    </section>
+
+    <!-- NOMBRES -->
+    <section id="nombres">
+      <div class="section-title">
+        <h2>Système numérique</h2>
+        <div class="sub">Base 10 régulière</div>
+      </div>
+
+      <div class="grid">
+        <div class="card span-6">
+          <h3>Nombres 1–10 <span class="badge">Fondations</span></h3>
+          <table class="table">
+            <thead><tr><th>Nombre</th><th>Kimbaswa</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td class="mono">Ina</td></tr>
+              <tr><td>2</td><td class="mono">Bina</td></tr>
+              <tr><td>3</td><td class="mono">Tina</td></tr>
+              <tr><td>4</td><td class="mono">Dena</td></tr>
+              <tr><td>5</td><td class="mono">Fina</td></tr>
+              <tr><td>6</td><td class="mono">Sina</td></tr>
+              <tr><td>7</td><td class="mono">Lina</td></tr>
+              <tr><td>8</td><td class="mono">Kina</td></tr>
+              <tr><td>9</td><td class="mono">Vina</td></tr>
+              <tr><td>10</td><td class="mono">Mina</td></tr>
+            </tbody>
+          </table>
+          <p class="note">(Système numérique)  [oai_citation:17‡Kimbaswa_Systeme_Numerique_Officiel.pdf](sediment://file_00000000c2cc71f4bf006cd83cf034d1)</p>
+        </div>
+
+        <div class="card span-6">
+          <h3>Construction <span class="badge">Règles</span></h3>
+          <p class="muted">11–19 : <span class="mono">Mina ne (nombre)</span></p>
+          <p class="mono">11 = Mina ne Ina</p>
+          <p class="muted" style="margin-top:10px">Dizaines :</p>
+          <table class="table">
+            <thead><tr><th>Nombre</th><th>Kimbaswa</th></tr></thead>
+            <tbody>
+              <tr><td>20</td><td class="mono">Bimina</td></tr>
+              <tr><td>30</td><td class="mono">Timina</td></tr>
+              <tr><td>40</td><td class="mono">Demina</td></tr>
+              <tr><td>50</td><td class="mono">Fimina</td></tr>
+              <tr><td>100</td><td class="mono">Soma</td></tr>
+              <tr><td>1000</td><td class="mono">Koma</td></tr>
+            </tbody>
+          </table>
+          <p class="note">(Système numérique)  [oai_citation:18‡Kimbaswa_Systeme_Numerique_Officiel.pdf](sediment://file_00000000c2cc71f4bf006cd83cf034d1)</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 — Portail Kimbaswa (maquette HTML)</div>
+      <div class="mono">Asé ne Kombé</div>
+    </footer>
+  </main>
+
+  <script>
+    // Données (extraits) issues des PDF fournis par l'utilisateur.
+    // Codex : structures (SVO, terminaisons, temps, etc.) —  [oai_citation:19‡Le_Kimbaswa_Codex_Fondamental.pdf](sediment://file_00000000ec2871f4a514eab70fac780e)
+    // Corps humain : lexique —  [oai_citation:20‡Kimbaswa_Corps_Humain_Officiel.pdf](sediment://file_0000000061c071f48e631801d356187e)
+    // 120 mots : lexique —  [oai_citation:21‡Kimbaswa_120_Mots_Aleatoires_Officiels.pdf](sediment://file_00000000f00c71f486f974bb7cb0afd3)
+    // Expressions : 100 expressions —  [oai_citation:22‡Kimbaswa_100_Expressions_Culturelles.pdf](sediment://file_000000002d7c71f4aa8cf70dfabaa9e4)
+    // Numération : système décimal —  [oai_citation:23‡Kimbaswa_Systeme_Numerique_Officiel.pdf](sediment://file_00000000c2cc71f4bf006cd83cf034d1)
+
+    const data = {
+      dict: [
+        // mini-dictionnaire de démonstration (tu peux compléter)
+        { fr: "aimer", kb: "Lova", note: "Verbe en -a (codex).", src: "Codex" },
+        { fr: "amour", kb: "Lova", note: "Même base lexicale utilisée pour l’amour.", src: "Lexique (extraits conversation)"},
+        { fr: "ami", kb: "Kira", note: "Mot listé dans 120 mots (ami).", src: "120 mots" },
+        { fr: "autorité", kb: "Vena", note: "Présent dans 120 mots (autorité).", src: "120 mots" },
+        { fr: "lumière", kb: "Ase", note: "Mot central dans la devise.", src: "120 mots" },
+        { fr: "avenir", kb: "Doke", note: "Mot listé (avenir).", src: "120 mots" },
+        { fr: "passé", kb: "Roke", note: "Mot listé (passé).", src: "120 mots" },
+      ],
+      body: [
+        { fr: "tête", kb: "Koma", note: "Tête et visage.", src: "Corps humain" },
+        { fr: "visage", kb: "Zeni", note: "Tête et visage.", src: "Corps humain" },
+        { fr: "œil", kb: "Lira", note: "Tête et visage.", src: "Corps humain" },
+        { fr: "oreille", kb: "Sore", note: "Tête et visage.", src: "Corps humain" },
+        { fr: "nez", kb: "Nera", note: "Tête et visage.", src: "Corps humain" },
+        { fr: "bouche", kb: "Tomo", note: "Tête et visage.", src: "Corps humain" },
+        { fr: "cerveau", kb: "Mera", note: "Intérieur de la tête.", src: "Corps humain" },
+        { fr: "mémoire", kb: "Dira", note: "Intérieur de la tête.", src: "Corps humain" },
+        { fr: "corps", kb: "Kaba", note: "Tronc.", src: "Corps humain" },
+        { fr: "bras", kb: "Tera", note: "Tronc.", src: "Corps humain" },
+        { fr: "cœur", kb: "Fuma", note: "Tronc.", src: "Corps humain" },
+      ],
+      expr: [
+        { fr: "Lumière et unité", kb: "Asé ne Kombé", note: "Devise officielle.", src: "Expressions" },
+        { fr: "Force à toi", kb: "Ngoma si", note: "Formule courte.", src: "Expressions" },
+        { fr: "Je t’aime", kb: "Mi lova si", note: "Phrase complète.", src: "Expressions" },
+        { fr: "Toute conséquence a une cause", kb: "Deme ne fare", note: "Principe logique.", src: "Expressions" },
+        { fr: "Où es-tu ?", kb: "Si leva weri ?", note: "Interrogatif (weri).", src: "Expressions" },
+        { fr: "Je suis en ville", kb: "Mi leva luma veka", note: "Réponse standard.", src: "Expressions" },
+      ],
+      num: [
+        { fr: "1", kb: "Ina", note: "Nombre fondamental 1–10.", src: "Numération" },
+        { fr: "2", kb: "Bina", note: "Nombre fondamental 1–10.", src: "Numération" },
+        { fr: "3", kb: "Tina", note: "Nombre fondamental 1–10.", src: "Numération" },
+        { fr: "4", kb: "Dena", note: "Nombre fondamental 1–10.", src: "Numération" },
+        { fr: "5", kb: "Fina", note: "Nombre fondamental 1–10.", src: "Numération" },
+        { fr: "10", kb: "Mina", note: "Base décimale.", src: "Numération" },
+        { fr: "11", kb: "Mina ne Ina", note: "Règle 11–19 : Mina ne (nombre).", src: "Numération" },
+        { fr: "20", kb: "Bimina", note: "Dizaines.", src: "Numération" },
+        { fr: "100", kb: "Soma", note: "Centaine.", src: "Numération" },
+        { fr: "1000", kb: "Koma", note: "Millier.", src: "Numération" },
+      ],
+    };
+
+    function norm(s){
+      return (s ?? "")
+        .toString()
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"");
+    }
+
+    function activeKeys(){
+      const chips = [...document.querySelectorAll('.chip')];
+      const on = new Set();
+      chips.forEach(c => { if (c.dataset.on === "true") on.add(c.dataset.key); });
+      return on;
+    }
+
+    function search(query){
+      const q = norm(query);
+      const keys = activeKeys();
+
+      if (!q) return [];
+
+      const out = [];
+      for (const key of Object.keys(data)){
+        if (!keys.has(key)) continue;
+        for (const item of data[key]){
+          const hay = norm(item.fr + " " + item.kb + " " + (item.note || "") + " " + (item.src || ""));
+          if (hay.includes(q)){
+            out.push({ ...item, kind: key });
+          }
+        }
+      }
+
+      // Tri : ceux où la correspondance est au début d'un champ passent devant
+      out.sort((a,b)=>{
+        const aScore = scoreHit(a, q);
+        const bScore = scoreHit(b, q);
+        return bScore - aScore;
+      });
+
+      return out.slice(0, 30);
+    }
+
+    function scoreHit(item, q){
+      const fr = norm(item.fr), kb = norm(item.kb);
+      let score = 0;
+      if (fr.startsWith(q) || kb.startsWith(q)) score += 4;
+      if (fr.includes(q) || kb.includes(q)) score += 2;
+      if (norm(item.note || "").includes(q)) score += 1;
+      return score;
+    }
+
+    function kindLabel(kind){
+      if (kind === "dict") return "Dictionnaire";
+      if (kind === "body") return "Corps humain";
+      if (kind === "expr") return "Expression";
+      if (kind === "num")  return "Numération";
+      return kind;
+    }
+
+    function renderResults(el, results, query){
+      const container = document.getElementById(el);
+      container.innerHTML = "";
+
+      if (!query || !query.trim()){
+        container.innerHTML = `<div class="note">Tape un terme puis lance la recherche.</div>`;
+        return;
+      }
+
+      if (!results.length){
+        container.innerHTML = `<div class="note">Aucun résultat pour <span class="mono">${escapeHtml(query)}</span>.</div>`;
+        return;
+      }
+
+      results.forEach(r=>{
+        const row = document.createElement("div");
+        row.className = "row";
+
+        row.innerHTML = `
+          <div class="left">
+            <div class="kv">
+              <span class="k">${escapeHtml(r.fr)}</span>
+              <span class="muted">→</span>
+              <span class="v mono">${escapeHtml(r.kb)}</span>
+            </div>
+            ${r.note ? `<div class="note">${escapeHtml(r.note)}</div>` : ""}
+          </div>
+          <div class="right">
+            <span class="pill2">${kindLabel(r.kind)}</span>
+            <span class="source">${escapeHtml(r.src || "Source")}</span>
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+
+      const meta = document.createElement("div");
+      meta.className = "note";
+      meta.style.marginTop = "8px";
+      meta.textContent = `Résultats affichés : ${results.length} (sur 30 max).`;
+      container.appendChild(meta);
+    }
+
+    function escapeHtml(s){
+      return (s ?? "").toString()
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function bindSearch(inputId, btnId, outId){
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+
+      const run = () => {
+        const q = input.value;
+        const res = search(q);
+        renderResults(outId, res, q);
+      };
+
+      btn.addEventListener("click", run);
+      input.addEventListener("keydown", (e)=>{
+        if (e.key === "Enter") run();
+      });
+
+      // premier rendu
+      renderResults(outId, [], "");
+    }
+
+    // chips toggle
+    document.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        chip.dataset.on = chip.dataset.on === "true" ? "false" : "true";
+        // relancer si une recherche est déjà présente
+        const q = document.getElementById("q")?.value || document.getElementById("q2")?.value || "";
+        if (q.trim()){
+          const res = search(q);
+          renderResults("results", res, document.getElementById("q").value);
+          renderResults("results2", res, document.getElementById("q2").value);
+        }
+      });
+    });
+
+    // Bind both search zones
+    bindSearch("q", "btnSearch", "results");
+    bindSearch("q2", "btnSearch2", "results2");
+
+    // Clear
+    document.getElementById("btnClear").addEventListener("click", ()=>{
+      document.getElementById("q").value = "";
+      document.getElementById("q2").value = "";
+      renderResults("results", [], "");
+      renderResults("results2", [], "");
+    });
+  </script>
+</body>
+</html>
